@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang = es>
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda Principal</title>
-    
+
     <style>
+
         *{
             margin:0;
             padding:0;
@@ -18,109 +19,166 @@
             background:#f4f4f4;
         }
 
-        /* BARRA SUPERIOR PARA LOGEO */
-        .header-login {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: flex-end; /* Mueve todo a la derecha */
-            padding: 20px 40px;
-            z-index: 100; /* Asegura que quede por encima de la portada */
-        }
-
-        .btn-login {
-            text-decoration: none;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            margin-left: 20px;
-            padding: 10px 20px;
-            transition: 0.3s;
-            border-radius: 5px;
-        }
-
-        /* Estilo para el botón de Iniciar Sesión (Solo texto con efecto) */
-        .btn-login.ingresar {
-            background: transparent;
-        }
-        .btn-login.ingresar:hover {
-            color: #007bff;
-            text-shadow: 0 0 5px rgba(255,255,255,0.3);
-        }
-
-        /* Estilo para el botón de Registrarse (Con borde llamativo) */
-        .btn-login.registro {
-            border: 2px solid white;
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .btn-login.registro:hover {
-            background: white;
-            color: black;
-        }
-
-        /* PORTADA PRINCIPAL */
-        .portada{
-            position: relative;
+        /* =========================
+           BARRA SUPERIOR
+        ==========================*/
+        header{
             width:100%;
-            height:100vh;
-            background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            background:#28a745;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 40px;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo{
+            color:white;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            gap:25px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+            padding:8px 15px;
+            border-radius:5px;
+        }
+
+        nav ul li a:hover{
+            background:white;
+            color:#28a745;
+        }
+
+        /* =========================
+           FONDO PRINCIPAL
+        ==========================*/
+        .portada{
+
+            width:100%;
+            min-height:100vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.6),
+            rgba(0,0,0,0.6)),
             url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop');
+
             background-size:cover;
             background-position:center;
+
             display:flex;
             justify-content:center;
-            align-items:center;
-            text-align:center;
-            color:white;
-            padding:20px;
+            align-items:flex-start;
+
+            padding-top:120px;
+            padding-bottom:50px;
         }
 
-        .contenido h1{
-            font-size:60px;
+        /* =========================
+           CUADRO BLANCO DE TIENDA
+        ==========================*/
+        .contenedor-tienda{
+
+            width:90%;
+            max-width:1200px;
+            min-height:4000px;
+
+            background:white;
+
+            border-radius:15px;
+
+            padding:30px;
+
+            box-shadow:0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .contenedor-tienda h2{
+            color:#28a745;
             margin-bottom:20px;
-            text-shadow:2px 2px 10px black;
+            font-size:32px;
         }
 
-        .contenido p{
-            font-size:22px;
-            margin-bottom:25px;
+        .contenedor-tienda p{
+            color:#555;
+            font-size:18px;
         }
 
-        .boton{
-            text-decoration:none;
-            background:#007bff;
-            color:white;
-            padding:15px 35px;
-            border-radius:10px;
-            font-size:20px;
-            transition:0.3s;
+        /* Responsive */
+        @media(max-width:768px){
+
+            header{
+                flex-direction:column;
+                gap:15px;
+                padding:20px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+                gap:10px;
+            }
+
+            .contenedor-tienda{
+                width:95%;
+                padding:20px;
+            }
+
         }
 
-        .boton:hover{
-            background:#0056b3;
-        }
     </style>
-
-
 
 </head>
 
 <body>
 
-    <!-- Nueva sección en la parte superior derecha -->
-    <header class="header-login">
-        <a href="#" class="btn-login ingresar">Iniciar Sesión</a>
-        <a href="#" class="btn-login registro">Registrarse</a>
+    <!-- BARRA SUPERIOR -->
+    <header>
+
+        <div class="logo">
+            Softkey
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Tienda</a></li>
+                <li><a href="#">Carrito</a></li>
+                <li><a href="#">Historial</a></li>
+                <li><a href="#">Deseados</a></li>
+            </ul>
+        </nav>
+
     </header>
 
+    <!-- SECCIÓN PRINCIPAL -->
     <section class="portada">
-        <div class="contenido">
-            <h1>Venta de Licencias de Software</h1>
-            <p>Soluciones digitales originales y seguras para empresas y usuarios.</p>
-            <a href="Tienda.html" class="boton">Más Información</a>
+
+        <!-- CUADRO BLANCO -->
+        <div class="contenedor-tienda">
+
+            <h2>Lista de Productos</h2>
+
+            <p>
+               
+            </p>
+
         </div>
+
     </section>
 
 </body>
+
+</html>
